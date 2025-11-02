@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pizza Delivery App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+<!-- Navbar Start -->
+<nav class="bg-white shadow fixed top-0 left-0 w-full z-40">
+  <div class="flex justify-between items-center h-16 px-4 sm:px-8 lg:px-16">
+    <div class="text-xl font-bold text-red-600">PizzaExpress 🍕</div>
+    <div class="flex items-center space-x-4">
+      <button onclick="toggleProfile()" class="text-2xl hover:scale-110 transition-transform duration-200">👤</button>
+      <a href="auth.html" class="text-sm px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600">
+        🔐 Login / Signup
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- Profile Info Panel -->
+
+<div id="profile-info"
+     class="hidden fixed top-16 right-4 w-56 bg-white rounded-lg shadow-lg p-3 z-50 text-gray-800 text-sm">
+
+  <!-- Close Button -->
+  <div class="flex justify-end mb-1">
+    <button onclick="closeProfile()" class="text-gray-500 hover:text-red-600 text-lg font-bold">&times;</button>
+  </div>
+
+  <!-- Profile Info -->
+  <div class="flex items-center mb-2">
+    <img src="https://ik.imagekit.io/Selvamraj700/male%20icon%20profile.png?updatedAt=1751390634129" 
+         alt="Avatar" 
+         class="w-6 h-6 rounded-full mr-2 border">
+    <div>
+      <h3 class="text-sm font-semibold leading-tight">Raj</h3>
+      <p class="text-xs text-gray-500 leading-tight">rajkumar@gmail.com</p>
+    </div>
+  </div>
+
+  <!-- Logout Button -->
+  <a href="auth.html">
+    <button onclick="logout()" class="w-full py-1 bg-gray-700 text-white rounded text-sm">Logout</button>
+  </a>
+</div>
+<!-- Floating Cart Button -->
+<button onclick="toggleCart()" id="cart-btn"
+        class="fixed bottom-4 right-4 bg-white text-3xl rounded-full shadow-xl p-3 z-50 focus:outline-none">
+  🛒
+  <span id="cart-count"
+        class="absolute -top-1 -right-1 bg-red-600 text-white text-xs rounded-full px-1.5 py-0.5">0</span>
+</button>
+
+<!-- Slide-in Cart Drawer -->
+<div id="cart-drawer"
+     class="fixed top-0 right-0 h-full w-full sm:w-96 bg-white shadow-xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out overflow-y-auto">
+  <div class="flex items-center justify-between p-4 border-b border-gray-200">
+    <h2 class="text-lg font-bold text-gray-800">🛒 Your Cart</h2>
+    <button onclick="toggleCart()" class="text-red-500 text-xl hover:text-red-700">✖</button>
+  </div>
+
+  <div class="p-4">
+    <ul id="cart-items" class="space-y-3 text-sm text-gray-700"></ul>
+    <p id="empty-msg" class="text-gray-500 text-sm text-center">Your cart is empty.</p>
+
+    <div id="checkout-section" class="hidden mt-4 space-y-2">
+      <p class="text-right font-semibold text-gray-800 text-sm">
+        Total: ₹<span id="total-amount">0</span>
+      </p>
+      <a href="checkout.html"
+         onclick="saveCartToCheckout()"
+         class="block w-full bg-green-600 hover:bg-green-700 text-white text-sm py-2 rounded text-center">
+        Proceed to Checkout
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Pizza Grid -->
+<section class="mt-24 px-4 sm:px-6">
+  <!-- Heading -->
+  <h1 class="text-3xl sm:text-4xl font-bold text-center text-red-600 mb-10">Elite Pizza</h1>
+
+  <!-- Pizza Cards Grid -->
+
+ 
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">
+
+  <!-- Template for one card -->
+  <!-- Repeat this structure for each pizza -->
+  <!-- Example below: Smoky Italiano -->
+
+  <div class="bg-white rounded-xl shadow-md p-4 w-full">
+    <img src="https://ik.imagekit.io/Selvamraj700/indi.webp?updatedAt=1751391765342" class="w-full h-48 object-cover rounded-lg" />
+    <div class="mt-4">
+      <h2 class="text-xl font-semibold text-gray-900">Smoky Italiano</h2>
+      <p class="text-sm text-gray-600 mt-1">Smoky cheese with herbs and spicy toppings on every slice.</p>
+      <p class="text-base font-bold mt-2">₹499</p>
+      <button onclick="addToCart('Smoky Italiano', 499)"
+        class="mt-3 w-full py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-all">
+        Add to Cart
+      </button>
+    </div>
+  </div>
+
+  <!-- Repeat the same structure with updated image and text below -->
+  <!-- Card 2 -->
+  <div class="bg-white rounded-xl shadow-md p-4 w-full">
+    <img src="https://ik.imagekit.io/Selvamraj700/chicken%20kimma%20pizza.jpg?updatedAt=1751354835416" class="w-full h-48 object-cover rounded-lg" />
+    <div class="mt-4">
+      <h2 class="text-xl font-semibold text-gray-900">Chicken Keema Pizza</h2>
+      <p class="text-sm text-gray-600 mt-1">Bold keema with spicy flavors in every cheesy mouthful.</p>
+      <p class="text-base font-bold mt-2">₹449</p>
+      <button onclick="addToCart('Chicken Keema Pizza', 449)" class="mt-3 w-full py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-all">
+        Add to Cart
+      </button>
+    </div>
+  </div>
+
+  <!-- Card 3 -->
+  <div class="bg-white rounded-xl shadow-md p-4 w-full">
+    <img src="https://ik.imagekit.io/Selvamraj700/veggie%20paradaise.webp?updatedAt=1751354706531" class="w-full h-48 object-cover rounded-lg" />
+    <div class="mt-4">
+      <h2 class="text-xl font-semibold text-gray-900">Veggie Paradise</h2>
+      <p class="text-sm text-gray-600 mt-1">Tomatoes, capsicum, corn, and olives stacked for veggie lovers.</p>
+      <p class="text-base font-bold mt-2">₹399</p>
+      <button onclick="addToCart('Veggie Paradise', 399)" class="mt-3 w-full py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-all">
+        Add to Cart
+      </button>
+    </div>
+  </div>
+
+  <!-- Card 4 -->
+  <div class="bg-white rounded-xl shadow-md p-4 w-full">
+    <img src="https://ik.imagekit.io/Selvamraj700/corny%20chhese%20pizza.webp?updatedAt=1751354702293" class="w-full h-48 object-cover rounded-lg" />
+    <div class="mt-4">
+      <h2 class="text-xl font-semibold text-gray-900">Corny Cheese</h2>
+      <p class="text-sm text-gray-600 mt-1">Creamy melted cheese with golden corn and Italian seasoning.</p>
+      <p class="text-base font-bold mt-2">₹299</p>
+      <button onclick="addToCart('Corny Cheese', 299)" class="mt-3 w-full py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-all">
+        Add to Cart
+      </button>
+    </div>
+  </div>
+
+  <!-- Card 5 -->
+  <div class="bg-white rounded-xl shadow-md p-4 w-full">
+    <img src="https://ik.imagekit.io/Selvamraj700/farmhouse.webp?updatedAt=1751354704359" class="w-full h-48 object-cover rounded-lg" />
+    <div class="mt-4">
+      <h2 class="text-xl font-semibold text-gray-900">Farmhouse</h2>
+      <p class="text-sm text-gray-600 mt-1">Onion, capsicum, mushrooms, and tomatoes on a cheesy base.</p>
+      <p class="text-base font-bold mt-2">₹399</p>
+      <button onclick="addToCart('Farmhouse', 399)" class="mt-3 w-full py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-all">
+        Add to Cart
+      </button>
+    </div>
+  </div>
+
+  <!-- Card 6 -->
+  <div class="bg-white rounded-xl shadow-md p-4 w-full">
+    <img src="https://ik.imagekit.io/Selvamraj700/peppy%20panner.webp?updatedAt=1751354703035" class="w-full h-48 object-cover rounded-lg" />
+    <div class="mt-4">
+      <h2 class="text-xl font-semibold text-gray-900">Peppy Paneer</h2>
+      <p class="text-sm text-gray-600 mt-1">Grilled paneer cubes with peppers and a spicy masala touch.</p>
+      <p class="text-base font-bold mt-2">₹399</p>
+      <button onclick="addToCart('Peppy Paneer', 399)" class="mt-3 w-full py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-all">
+        Add to Cart
+      </button>
+    </div>
+  </div>
+
+  <!-- Card 7 -->
+  <div class="bg-white rounded-xl shadow-md p-4 w-full">
+    <img src="https://ik.imagekit.io/Selvamraj700/chicken%20sausage.webp?updatedAt=1751355550545" class="w-full h-48 object-cover rounded-lg" />
+    <div class="mt-4">
+      <h2 class="text-xl font-semibold text-gray-900">Chicken Sausage</h2>
+      <p class="text-sm text-gray-600 mt-1">Smoky sausage and juicy chicken bites with mozzarella topping.</p>
+      <p class="text-base font-bold mt-2">₹499</p>
+      <button onclick="addToCart('Chicken Sausage', 499)" class="mt-3 w-full py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-all">
+        Add to Cart
+      </button>
+    </div>
+  </div>
+
+  <!-- Card 8 -->
+  <div class="bg-white rounded-xl shadow-md p-4 w-full">
+    <img src="https://ik.imagekit.io/Selvamraj700/chicekn%20feista.webp?updatedAt=1751355550497" class="w-full h-48 object-cover rounded-lg" />
+    <div class="mt-4">
+      <h2 class="text-xl font-semibold text-gray-900">Chicken Fiesta</h2>
+      <p class="text-sm text-gray-600 mt-1">Zesty chicken, onions, and peppers with fiery sauce base.</p>
+      <p class="text-base font-bold mt-2">₹459</p>
+      <button onclick="addToCart('Chicken Fiesta', 459)" class="mt-3 w-full py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-all">
+        Add to Cart
+      </button>
+    </div>
+  </div>
+
+  <!-- Card 9 -->
+  <div class="bg-white rounded-xl shadow-md p-4 w-full">
+    <img src="https://ik.imagekit.io/Selvamraj700/chicken%20dominator.jpg?updatedAt=1751355549645" class="w-full h-48 object-cover rounded-lg" />
+    <div class="mt-4">
+      <h2 class="text-xl font-semibold text-gray-900">Chicken Dominator</h2>
+      <p class="text-sm text-gray-600 mt-1">Packed with 4 types of chicken toppings for total domination.</p>
+      <p class="text-base font-bold mt-2">₹499</p>
+      <button onclick="addToCart('Chicken Dominator', 499)" class="mt-3 w-full py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-all">
+        Add to Cart
+      </button>
+    </div>
+  </div>
+
+  <!-- Card 10 -->
+  <div class="bg-white rounded-xl shadow-md p-4 w-full">
+    <img src="https://ik.imagekit.io/Selvamraj700/non%20veg%20supreme.webp?updatedAt=1751356031017" class="w-full h-48 object-cover rounded-lg" />
+    <div class="mt-4">
+      <h2 class="text-xl font-semibold text-gray-900">Non-Veg Supreme</h2>
+      <p class="text-sm text-gray-600 mt-1">Sausage, chicken, ham, and cheese for meat lovers’ dream.</p>
+      <p class="text-base font-bold mt-2">₹499</p>
+      <button onclick="addToCart('Non-Veg Supreme', 499)" class="mt-3 w-full py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-all">
+        Add to Cart
+      </button>
+    </div>
+  </div>
+
+  <!-- Card 11 -->
+  <div class="bg-white rounded-xl shadow-md p-4 w-full">
+    <img src="https://ik.imagekit.io/Selvamraj700/chicken%20delight.webp?updatedAt=1751356030970" class="w-full h-48 object-cover rounded-lg" />
+    <div class="mt-4">
+      <h2 class="text-xl font-semibold text-gray-900">Chicken Delight</h2>
+      <p class="text-sm text-gray-600 mt-1">Mild spices, juicy chicken, and cheesy crust baked to delight.</p>
+      <p class="text-base font-bold mt-2">₹499</p>
+      <button onclick="addToCart('Chicken Delight', 499)" class="mt-3 w-full py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-all">
+        Add to Cart
+      </button>
+    </div>
+  </div>
+
+  <!-- Card 12 -->
+  <div class="bg-white rounded-xl shadow-md p-4 w-full">
+    <img src="https://ik.imagekit.io/Selvamraj700/blazing%20chicken.jpg?updatedAt=1751356234746" class="w-full h-48 object-cover rounded-lg" />
+    <div class="mt-4">
+      <h2 class="text-xl font-semibold text-gray-900">Blazing Chicken</h2>
+      <p class="text-sm text-gray-600 mt-1">Flaming hot chicken, jalapeños, and sauce for spicy lovers.</p>
+      <p class="text-base font-bold mt-2">₹599</p>
+      <button onclick="addToCart('Blazing Chicken', 599)" class="mt-3 w-full py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-all">
+        Add to Cart
+      </button>
+    </div>
+  </div>
+
+</div>
+
+  
+</section>
+
+
+<!-- snacks -->
+
+<section class="mt-24 px-4 sm:px-6">
+  <h1 class="text-3xl sm:text-4xl font-bold text-center text-red-600 mb-10">Snacks</h1>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">
+
+    <!-- Snack 1 -->
+    <div class="bg-white rounded-xl shadow-md p-4 w-full">
+      <img src="https://ik.imagekit.io/Selvamraj700/stuffed%20garlic%20bread.webp?updatedAt=1751354706711" class="w-full h-48 object-cover rounded-lg" />
+      <div class="mt-4">
+        <h2 class="text-xl font-semibold text-gray-900">Stuffed Garlic Bread</h2>
+        <p class="text-sm text-gray-600 mt-1">Crispy golden bread filled with gooey cheesy goodness.</p>
+        <p class="text-base font-bold mt-2">₹149</p>
+        <button onclick="addToCart('Stuffed Garlic Bread', 149)"
+          class="mt-3 w-full py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-all">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+    <!-- Snack 2 -->
+    <div class="bg-white rounded-xl shadow-md p-4 w-full">
+      <img src="https://ik.imagekit.io/Selvamraj700/choco%20lava%20cake.webp?updatedAt=1751354704320" class="w-full h-48 object-cover rounded-lg" />
+      <div class="mt-4">
+        <h2 class="text-xl font-semibold text-gray-900">Choco Lava Cake</h2>
+        <p class="text-sm text-gray-600 mt-1">Warm chocolate cake with rich molten lava inside delecouis cake.</p>
+        <p class="text-base font-bold mt-2">₹199</p>
+        <button onclick="addToCart('Choco Lava Cake', 199)"
+          class="mt-3 w-full py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-all">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+    <!-- Snack 3 -->
+    <div class="bg-white rounded-xl shadow-md p-4 w-full">
+      <img src="https://ik.imagekit.io/Selvamraj700/red%20velvet%20cake.webp?updatedAt=1751354706304" class="w-full h-48 object-cover rounded-lg" />
+      <div class="mt-4">
+        <h2 class="text-xl font-semibold text-gray-900">Red Velvet Cake</h2>
+        <p class="text-sm text-gray-600 mt-1">Soft red sponge cake layered with creamy frosting  delecous cake.</p>
+        <p class="text-base font-bold mt-2">₹199</p>
+        <button onclick="addToCart('Red Velvet Cake', 199)"
+          class="mt-3 w-full py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-all">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+    <!-- Snack 4 -->
+    <div class="bg-white rounded-xl shadow-md p-4 w-full">
+      <img src="https://ik.imagekit.io/Selvamraj700/taco%20mexican%20veg.webp?updatedAt=1751357686671" class="w-full h-48 object-cover rounded-lg" />
+      <div class="mt-4">
+        <h2 class="text-xl font-semibold text-gray-900">Taco Mexican Veg</h2>
+        <p class="text-sm text-gray-600 mt-1">Crunchy taco shells filled with spicy Mexican veggies.</p>
+        <p class="text-base font-bold mt-2">₹159</p>
+        <button onclick="addToCart('Taco Mexican Veg', 159)"
+          class="mt-3 w-full py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-all">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+    <!-- Add more snacks in this same pattern if needed -->
+
+  </div>
+</section>
+
+
+<!-- beverages -->
+<section class="mt-24 px-4 sm:px-6 pt-3 pb-16">
+  <h1 class="text-3xl sm:text-4xl font-bold text-center text-red-600 mb-10">Beverages</h1>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">
+
+    <!-- Beverage 1 -->
+    <div class="bg-white rounded-xl shadow-md p-4 w-full">
+      <img src="https://ik.imagekit.io/Selvamraj700/cocoloa%20475.jpg?updatedAt=1751354700655"
+           class="w-[90%] h-48 object-contain rounded-lg mx-auto" />
+      <div class="mt-4">
+        <h2 class="text-xl font-semibold text-gray-800">Coca Cola</h2>
+        <p class="text-sm text-gray-600 mt-1">Refreshing classic cola with bold bubbles.</p>
+        <p class="text-base font-bold mt-2">₹99</p>
+        <button onclick="addToCart('Coca Cola', 99)"
+                class="mt-3 w-full py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-all">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+    <!-- Beverage 2 -->
+    <div class="bg-white rounded-xl shadow-md p-4 w-full">
+      <img src="https://ik.imagekit.io/Selvamraj700/sprite%20475%20ml.jpg?updatedAt=1751354705392"
+           class="w-[90%] h-48 object-contain rounded-lg mx-auto" />
+      <div class="mt-4">
+        <h2 class="text-xl font-semibold text-gray-800">Sprite</h2>
+        <p class="text-sm text-gray-600 mt-1">Lemon-lime sparkling drink, ultra cool.</p>
+        <p class="text-base font-bold mt-2">₹89</p>
+        <button onclick="addToCart('Sprite', 89)"
+                class="mt-3 w-full py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-all">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+    <!-- Beverage 3 -->
+    <div class="bg-white rounded-xl shadow-md p-4 w-full">
+      <img src="https://ik.imagekit.io/Selvamraj700/nagpur%20orange.jpg?updatedAt=1751358098818"
+           class="w-[90%] h-48 object-contain rounded-lg mx-auto" />
+      <div class="mt-4">
+        <h2 class="text-xl font-semibold text-gray-800">Nagpur Orange</h2>
+        <p class="text-sm text-gray-600 mt-1">Sweet and tangy orange juice from Nagpur.</p>
+        <p class="text-base font-bold mt-2">₹89</p>
+        <button onclick="addToCart('Nagpur Orange', 89)"
+                class="mt-3 w-full py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-all">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+    <!-- Beverage 4 -->
+    <div class="bg-white rounded-xl shadow-md p-4 w-full">
+      <img src="https://ik.imagekit.io/Selvamraj700/aqua%20water.jpg?updatedAt=1751358112346"
+           class="w-[90%] h-48 object-contain rounded-lg mx-auto" />
+      <div class="mt-4">
+        <h2 class="text-xl font-semibold text-gray-800">Aqua Water</h2>
+        <p class="text-sm text-gray-600 mt-1">Crystal clear purified drinking water.</p>
+        <p class="text-base font-bold mt-2">₹49</p>
+        <button onclick="addToCart('Aqua Water', 49)"
+                class="mt-3 w-full py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-all">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- big pizza  -->
+<section class="mt-24 px-4 sm:px-6 bg-gray-100 pb-16">
+  <h1 class="text-3xl sm:text-4xl font-bold text-center text-red-600 mb-10">Large  Pizza [Friends / Family ]</h1>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+    <!-- Big Pizza Veg -->
+    <div class="bg-white rounded-xl shadow-md p-4 w-full">
+      <img src="https://ik.imagekit.io/Selvamraj700/big%20pizza%20veg.jpg?updatedAt=1751359297809"
+           class="w-full h-[320px] object-cover rounded-lg" />
+      <div class="mt-3 space-y-2">
+        <h2 class="text-xl font-semibold text-gray-800">Big Pizza [Veg]</h2>
+        <p class="text-sm text-gray-600">
+          A delightful mix of cheesy veggies, perfect for family and friends. <span> <b>[ 4-5 Persons ]  </b></span>
+        </p>
+        <div class="flex items-center justify-between">
+          <p class="text-base font-medium text-gray-700">₹999</p>
+          <button onclick="addToCart('Big pizza [veg]', 999)"
+                  class="px-4 py-1 bg-red-500 text-white text-sm rounded hover:bg-red-600 transition-all duration-200">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Big Pizza Non-Veg -->
+    <div class="bg-white rounded-xl shadow-md p-4 w-full">
+      <img src="https://ik.imagekit.io/Selvamraj700/big%20pizza%20non%20veg.jpg?updatedAt=1751359400271"
+           class="w-full h-[320px] object-cover rounded-lg" />
+      <div class="mt-3 space-y-2">
+        <h2 class="text-xl font-semibold text-gray-800">Big Pizza [Non-Veg]</h2>
+        <p class="text-sm text-gray-600">
+          Loaded with juicy meats, spicy toppings, and cheesy indulgent bites.<span> <b>[ 4-5 Persons ]  </b></span>
+        </p>
+        <div class="flex items-center justify-between">
+          <p class="text-base font-medium text-gray-700">₹1299</p>
+          <button onclick="addToCart('Big pizza non veg', 1299)"
+                  class="px-4 py-1 bg-red-500 text-white text-sm rounded hover:bg-red-600 transition-all duration-200">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- Footer Start -->
+<footer class="bg-gray-800 text-white mt-20">
+  <div class="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+    
+    <!-- About -->
+    <div>
+      <h2 class="text-xl font-bold mb-4">About PizzaExpress</h2>
+      <p class="text-gray-300">
+        We deliver hot and cheesy pizzas made with the freshest ingredients. Fast delivery, great taste – that's our promise!
+      </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div>
+      <h2 class="text-xl font-bold mb-4">Quick Links</h2>
+      <ul class="space-y-2">
+        <li><a href="#" class="hover:text-yellow-400">Home</a></li>
+        <li><a href="#" class="hover:text-yellow-400">Menu</a></li>
+        <li><a href="#" class="hover:text-yellow-400">Cart</a></li>
+        <li><a href="#" class="hover:text-yellow-400">Profile</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div>
+      <h2 class="text-xl font-bold mb-4">Contact Us</h2>
+      <p class="text-gray-300">📞 +91 98765 43210</p>
+      <p class="text-gray-300">📧 support@pizzaexpress.com</p>
+      <div class="flex space-x-4 mt-4">
+        <a href="#" class="hover:text-yellow-400">Facebook</a>
+        <a href="#" class="hover:text-yellow-400">Instagram</a>
+        <a href="#" class="hover:text-yellow-400">Twitter</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center text-gray-400 py-4 border-t border-gray-700">
+    © 2025 PizzaExpress. All rights reserved.
+  </div>
+</footer>
+<!-- Footer End -->
+
+
+<!-- JavaScript -->
+<script>
+  let cart = [];
+  const cartDrawer = document.getElementById("cart-drawer");
+  const cartItemsList = document.getElementById("cart-items");
+  const cartCount = document.getElementById("cart-count");
+  const emptyMsg = document.getElementById("empty-msg");
+  const checkoutSection = document.getElementById("checkout-section");
+  const totalAmountSpan = document.getElementById("total-amount");
+
+  // Load cart from localStorage on page load
+  window.onload = function () {
+    const storedCart = localStorage.getItem("cart");
+    if (storedCart) {
+      cart = JSON.parse(storedCart);
+      updateCartCount();
+      renderCartItems();
+    }
+  };
+
+  function toggleCart() {
+    cartDrawer.classList.toggle("translate-x-full");
+    document.getElementById("profile-info").classList.add("hidden");
+    renderCartItems();
+  }
+
+  function toggleProfile() {
+    document.getElementById("profile-info").classList.toggle("hidden");
+    cartDrawer.classList.add("translate-x-full");
+  }
+
+  function logout() {
+    alert("Make sure you logout - click OK");
+  }
+
+  function addToCart(itemName, price) {
+    const item = cart.find(i => i.name === itemName);
+    if (item) {
+      item.qty += 1;
+    } else {
+      cart.push({ name: itemName, price: price, qty: 1 });
+    }
+    saveCart(); // Save to localStorage
+    updateCartCount();
+    renderCartItems();
+  }
+
+  function increaseQty(index) {
+    cart[index].qty += 1;
+    saveCart();
+    updateCartCount();
+    renderCartItems();
+  }
+
+  function decreaseQty(index) {
+    cart[index].qty -= 1;
+    if (cart[index].qty <= 0) {
+      cart.splice(index, 1);
+    }
+    saveCart();
+    updateCartCount();
+    renderCartItems();
+  }
+
+  function updateCartCount() {
+    const totalQty = cart.reduce((acc, curr) => acc + curr.qty, 0);
+    cartCount.textContent = totalQty;
+  }
+
+  function renderCartItems() {
+    cartItemsList.innerHTML = "";
+    if (cart.length === 0) {
+      emptyMsg.classList.remove("hidden");
+      checkoutSection.classList.add("hidden");
+      totalAmountSpan.textContent = "0";
+      return;
+    }
+
+    emptyMsg.classList.add("hidden");
+    checkoutSection.classList.remove("hidden");
+
+    let totalAmount = 0;
+    cart.forEach((item, index) => {
+      totalAmount += item.qty * item.price;
+      const li = document.createElement("li");
+      li.className = "flex justify-between items-center bg-gray-100 rounded px-2 py-1";
+      li.innerHTML = `
+        <div>
+          <p class="font-semibold">${item.name}</p>
+          <p class="text-xs text-gray-500">₹${item.price} x ${item.qty}</p>
+        </div>
+        <div class="flex items-center space-x-1">
+          <button onclick="increaseQty(${index})" class="px-2 bg-green-500 text-white rounded hover:bg-green-600">+</button>
+          <span>${item.qty}</span>
+          <button onclick="decreaseQty(${index})" class="px-2 bg-red-500 text-white rounded hover:bg-red-600">-</button>
+        </div>
+      `;
+      cartItemsList.appendChild(li);
+    });
+    totalAmountSpan.textContent = totalAmount;
+  }
+
+  function saveCart() {
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }
+
+  function saveCartToCheckout() {
+    saveCart();
+  }
+</script>
+<script>
+  function closeProfile() {
+    // Hide the profile card
+    document.getElementById('profile-info').classList.add('hidden');
+    // Redirect to home page
+    window.location.href = "index.html"; // Change to your home page URL
+  }
+</script>
+
+<script src="profile.js"></script>
+<script src="zprofile.js"></script>
+
+</body>
+</html>
